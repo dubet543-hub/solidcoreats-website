@@ -5,7 +5,6 @@ import Reveal, { CountUp } from './components/Reveal';
 import ContactForm from './components/ContactForm';
 import Plans from './components/Plans';
 import {
-  HeroVisual,
   ACWRGauge,
   LoadSplit,
   WellnessRadar,
@@ -201,10 +200,6 @@ export default function App() {
                 ))}
               </Reveal>
             </div>
-
-            <Reveal className="hero-art" variant="scale" delay={200}>
-              <HeroVisual />
-            </Reveal>
           </div>
 
           <div className="ticker" aria-hidden="true">

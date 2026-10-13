@@ -5,26 +5,8 @@ import { useState } from 'react';
  * no illustrated/generated stand-ins — cropped to their top, most
  * relevant portion via object-fit inside each card frame.
  */
-function Screenshot({ src, alt, tall = false }) {
-  return (
-    <img
-      className={`art art-shot ${tall ? 'art-shot--tall' : ''}`}
-      src={src}
-      alt={alt}
-      loading="lazy"
-    />
-  );
-}
-
-/* ---------- hero: real app home screen ---------- */
-export function HeroVisual() {
-  return (
-    <Screenshot
-      src="/screens/home-overview.jpg"
-      alt="Solidcore ATS home screen showing Performance, Recovery and Today rings"
-      tall
-    />
-  );
+function Screenshot({ src, alt }) {
+  return <img className="art art-shot" src={src} alt={alt} loading="lazy" />;
 }
 
 /* ---------- ACWR / workload ---------- */
