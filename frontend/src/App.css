@@ -712,21 +712,6 @@
 .store--sm {
   width: 138px;
 }
-.stores-note {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.86rem;
-  color: var(--steel-dim);
-}
-.soon-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--amber);
-  animation: pulseRing 2s infinite;
-  flex: none;
-}
 
 /* ---------- promoter ---------- */
 .promo {

@@ -22,6 +22,7 @@ import {
   CONTACT_PHONE,
   CONTACT_PHONE_DISPLAY,
   PLAY_STORE_URL,
+  APP_STORE_URL,
 } from './constants';
 import './App.css';
 
@@ -341,15 +342,21 @@ export default function App() {
             <div className="appcta-copy">
               <span className="kicker">05 — Athlete App</span>
               <h2>
-                Solidcore ATS™ is <em>live on Android</em>, iOS coming soon
+                Solidcore ATS™ is <em>live on iOS and Android</em>
               </h2>
               <p>
                 Athletes log sessions and wellness in seconds, and staff see it instantly. Get it
-                now on Google Play — the iOS app is on its way.
+                now on the App Store and Google Play.
               </p>
 
               <div className="stores">
-                <a className="store" aria-label="App Store — coming soon">
+                <a
+                  className="store"
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Download Solidcore ATS on the App Store"
+                >
                   <AppleBadge />
                 </a>
                 <a
@@ -362,10 +369,6 @@ export default function App() {
                   <PlayBadge />
                 </a>
               </div>
-              <p className="stores-note">
-                <i className="soon-dot" /> iOS launching soon — request early access and we'll
-                notify you first.
-              </p>
             </div>
             <Reveal className="appcta-art" variant="scale" delay={140}>
               <Logo size={150} lockup />
@@ -477,9 +480,15 @@ export default function App() {
               institutions.
             </p>
             <div className="ftr-stores">
-              <span className="store store--sm" aria-label="App Store — coming soon">
+              <a
+                className="store store--sm"
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Download Solidcore ATS on the App Store"
+              >
                 <AppleBadge />
-              </span>
+              </a>
               <a
                 className="store store--sm"
                 href={PLAY_STORE_URL}

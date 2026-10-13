@@ -116,14 +116,14 @@ export function ExportArt() {
 /* ---------- store badges ---------- */
 export function AppleBadge() {
   return (
-    <svg viewBox="0 0 160 52" className="store-badge" role="img" aria-label="Coming soon on the App Store">
+    <svg viewBox="0 0 160 52" className="store-badge" role="img" aria-label="Download on the App Store">
       <rect x="0.6" y="0.6" width="158.8" height="50.8" rx="10" fill="#080f16" stroke="#2b3f4f" />
       <path
         d="M31.6 27.9c0-3.1 2.5-4.6 2.6-4.7-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-4-1-2 0-3.9 1.2-5 3.1-2.1 3.7-.5 9.2 1.5 12.2 1 1.5 2.2 3.1 3.8 3.1 1.5-.1 2.1-1 3.9-1s2.4 1 4 1c1.7 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.4 1.7-3.5-.1 0-3.2-1.3-3.2-4.9zM28.7 18.9c.8-1 1.4-2.4 1.2-3.9-1.2.1-2.7.8-3.6 1.8-.8.9-1.5 2.4-1.3 3.8 1.4.1 2.8-.7 3.7-1.7z"
         fill="#e8eff6"
       />
       <text x="48" y="22" fill="#8798a9" fontSize="8.5" fontFamily="Inter, sans-serif" letterSpacing="0.6">
-        Coming soon on the
+        Download on the
       </text>
       <text x="48" y="38" fill="#e8eff6" fontSize="16" fontWeight="700" fontFamily="Inter, sans-serif">
         App Store
