@@ -722,15 +722,12 @@
   background: linear-gradient(150deg, var(--carbon-2), var(--carbon));
 }
 .promo-av {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 74px;
   height: 74px;
   border-radius: 50%;
-  font-weight: 800;
-  font-size: 1.3rem;
-  color: #04070a;
-  background: linear-gradient(135deg, var(--steel), var(--cyan));
+  object-fit: cover;
+  border: 2px solid var(--edge-hot);
   margin-bottom: 20px;
 }
 .promo-side h3 {

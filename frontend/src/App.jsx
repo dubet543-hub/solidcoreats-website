@@ -380,7 +380,7 @@ export default function App() {
 
           <Reveal className="promo">
             <aside className="promo-side">
-              <div className="promo-av">VM</div>
+              <img className="promo-av" src="/vinay-manwatkar.jpg" alt="Dr. Vinay Manwatkar" />
               <h3>Dr. Vinay Manwatkar (PT)</h3>
               <p className="promo-role">Founder &amp; Product Architect</p>
               <ul className="promo-facts">
