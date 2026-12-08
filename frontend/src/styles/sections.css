@@ -174,14 +174,6 @@
   flex-direction: column;
   align-items: center;
 }
-.pos-ams-art .art-shot {
-  max-width: 230px;
-  border-radius: var(--radius-sm);
-}
-.pos-ams-art .art-shot--admin {
-  /* wide landscape dashboard capture, not a phone portrait */
-  max-width: 100%;
-}
 .pos-ams-copy {
   display: flex;
   flex-direction: column;
@@ -217,6 +209,13 @@
   align-items: center;
   gap: var(--space-4);
   width: 100%;
+}
+/* Constant "stage" box — identical size whichever of the two real
+   captures (tall mobile vs. wide admin) is active, so the Mobile/
+   Admin tabs never shift the surrounding section when clicked. */
+.pos-ams-art .pos-dual-stage {
+  width: min(100%, 360px);
+  padding: var(--space-6);
 }
 .pos-ams-art .dual-tabs {
   display: inline-flex;
@@ -287,6 +286,17 @@
   line-height: var(--leading-normal);
 }
 
+/* Screenshots render through the shared MediaFrame (art.jsx's
+   Screenshot) as `.pos-cap-media > .pos-shot.pos-media-frame > img`.
+   `.pos-cap-media` itself already supplies the bordered/background
+   frame chrome for both card types below, so the nested MediaFrame
+   is reset to a plain, unbordered box here rather than doubling it. */
+.pos-cap-media .pos-media-frame {
+  border: none;
+  background: none;
+  border-radius: 0;
+}
+
 /* Lead card — vertical composition, the single dominant capability */
 .pos-cap-card--lead {
   justify-content: space-between;
@@ -302,18 +312,22 @@
   justify-content: center;
   padding: var(--space-4);
 }
-.pos-cap-card--lead .pos-cap-media img {
+.pos-cap-card--lead .pos-cap-media .pos-shot {
   max-width: 220px;
   width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
 }
 .pos-cap-card--lead h3 {
   font-size: var(--text-h2);
 }
 
 /* Wide cards — horizontal composition: small screenshot + text
-   side by side, deliberately different rhythm from the lead card */
+   side by side, deliberately different rhythm from the lead card.
+   Sized to the screenshots' own 750:1294 capture ratio and shown in
+   full (object-fit: contain) rather than cropped to a square — a
+   tight square crop at the old 108×108 box cut the Sleep Quality
+   trend and the entire Skill Workload chart out of frame, which the
+   brief treats as a hard requirement: no chart, value or label may
+   be cropped out of an existing screenshot. */
 .pos-cap-card--wide {
   flex-direction: row;
   gap: var(--space-6);
@@ -322,16 +336,21 @@
 .pos-cap-card--wide .pos-cap-media {
   flex: none;
   width: 108px;
-  height: 108px;
+  aspect-ratio: 750 / 1294;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--color-bg-primary);
   border: var(--border-width) solid var(--color-border);
+  padding: var(--space-2);
+}
+.pos-cap-card--wide .pos-cap-media .pos-shot {
+  width: 100%;
+  height: 100%;
 }
 .pos-cap-card--wide .pos-cap-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: top;
 }
 .pos-cap-card--wide .pos-cap-body {
@@ -823,7 +842,8 @@
   }
   .pos-cap-card--wide .pos-cap-media {
     width: 100%;
-    height: 180px;
+    max-width: 200px;
+    margin-inline: auto;
   }
 }
 

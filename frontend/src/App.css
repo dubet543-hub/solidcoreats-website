@@ -164,18 +164,6 @@
    used to live here (and the .ticker rules further down, plus
    their responsive overrides) are gone, not just unused. */
 
-/* ---------- app screenshots ---------- */
-/* Screenshots vary slightly in their native ratio, so render each at its
-   own true proportions (height: auto) rather than forcing a fixed box —
-   forcing one caused an empty letterboxed gap under shorter images. */
-.art-shot {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: var(--carbon-2);
-  border-radius: var(--r-sm);
-}
-
 /* Mission, Flagship App (#ams), Platform Capabilities (#intelligence),
    Value Proposition (#hub), App Download (#app) and Promoter (#promoter)
    moved to components/home/*.jsx + styles/sections.css in Module 07 —
@@ -183,10 +171,10 @@
    .dual, .line-item, .feats, .feat, .minis, .mini, .values, .value,
    .appcta, .stores and .promo rules that used to live here (and their
    responsive overrides further down) are gone, not just unused. `.ln`
-   stays — Legal.jsx still renders it. The base `.art-shot` rule above
-   stays — art.jsx's Screenshot/DualInterface components still render
-   that class everywhere they're used, regardless of which section
-   wraps them. */
+   stays — Legal.jsx still renders it. Module 09 moved app.jsx's
+   Screenshot/DualInterface off the raw `.art`/`.art-shot` markup onto
+   the shared MediaFrame (`.pos-shot`, in components.css) — the
+   `.art-shot` rule that used to sit here is gone, not just unused. */
 .store {
   display: block;
   width: 172px;

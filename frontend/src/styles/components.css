@@ -258,10 +258,25 @@
 .pos-media-frame--landscape { aspect-ratio: 4 / 3; }
 .pos-media-frame--wide { aspect-ratio: 16 / 9; }
 .pos-media-frame--natural { aspect-ratio: auto; }
+.pos-media-frame--stage { aspect-ratio: 1 / 1; background: var(--color-bg-primary); }
 .pos-media-frame--top img,
 .pos-media-frame--top video { object-position: top; }
 .pos-media-frame--center img,
 .pos-media-frame--center video { object-position: center; }
+/* No source crop — used for media whose full informational content
+   (chart values, labels, controls) must stay visible rather than be
+   trimmed to fill the box. */
+.pos-media-frame--fit-contain img,
+.pos-media-frame--fit-contain video { object-fit: contain; }
+
+/* Product screenshot wrapper (art.jsx's Screenshot) — a MediaFrame
+   at each capture's own natural proportions, tighter corner radius
+   than the default frame. Sections that already supply their own
+   bordered media box (the bento cards in sections.css) reset this
+   back to a plain, unbordered inner box instead of doubling it. */
+.pos-shot {
+  border-radius: var(--radius-sm);
+}
 
 .pos-media-frame-overlay {
   position: absolute;

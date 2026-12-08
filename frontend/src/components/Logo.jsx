@@ -97,14 +97,19 @@ export default function Logo({
     );
   }
 
+  const src = lockup ? LOCKUP : MARK;
+
   return (
     <span className={`logo ${className}`}>
-      <img
-        src={lockup ? LOCKUP : MARK}
-        alt="SOLIDCORE ATS"
-        style={{ height: size, width: 'auto' }}
-        onError={() => setMissing(true)}
-      />
+      <picture>
+        <source srcSet={src.replace(/\.png$/, '.webp')} type="image/webp" />
+        <img
+          src={src}
+          alt="SOLIDCORE ATS"
+          style={{ height: size, width: 'auto' }}
+          onError={() => setMissing(true)}
+        />
+      </picture>
       {wordmark && !lockup && (
         <span className="logo-word" aria-hidden="true">
           SOLIDCORE<span className="logo-word-accent">ATS</span>

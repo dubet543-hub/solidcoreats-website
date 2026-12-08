@@ -1,12 +1,22 @@
 import { useState } from 'react';
+import MediaFrame from './media/MediaFrame.jsx';
 
 /**
  * App screenshots. These are real captures of the SOLIDCORE ATS app —
- * no illustrated/generated stand-ins — cropped to their top, most
- * relevant portion via object-fit inside each card frame.
+ * no illustrated/generated stand-ins. Framed through the shared
+ * MediaFrame (Module 04) at each screenshot's natural proportions, so
+ * no chart, value or label is ever cropped out of frame.
  */
-function Screenshot({ src, alt }) {
-  return <img className="art art-shot" src={src} alt={alt} loading="lazy" />;
+function Screenshot({ src, alt, className = '' }) {
+  return (
+    <MediaFrame
+      src={src}
+      alt={alt}
+      ratio="natural"
+      loading="lazy"
+      className={`pos-shot ${className}`}
+    />
+  );
 }
 
 /* ---------- ACWR / workload ---------- */
@@ -75,11 +85,18 @@ export function DualInterface() {
           </button>
         ))}
       </div>
-      <img
-        className={`art art-shot ${view.key === 'admin' ? 'art-shot--admin' : ''}`}
+      {/* Fixed "stage" box for both sources (tall mobile capture,
+          wide admin capture) — the frame itself never resizes when
+          `active` changes, only the image inside it, so switching
+          tabs can't shift anything around it. */}
+      <MediaFrame
+        key={view.key}
         src={view.src}
         alt={view.alt}
+        ratio="stage"
+        fit="contain"
         loading="lazy"
+        className="pos-dual-stage"
       />
     </div>
   );
