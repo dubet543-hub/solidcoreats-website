@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './components/Logo';
 import Header from './components/layout/Header.jsx';
-import Reveal, { CountUp } from './components/Reveal';
+import Hero from './components/home/Hero.jsx';
+import Reveal from './components/Reveal';
 import ContactForm from './components/ContactForm';
 import Plans from './components/Plans';
 import {
@@ -124,66 +125,7 @@ export default function App() {
 
       <main id="top">
         {/* ═══════════ HERO ═══════════ */}
-        <section className="hero">
-          <div className="aurora" aria-hidden="true">
-            <span className="aurora-a" />
-            <span className="aurora-b" />
-          </div>
-
-          <div className="hero-grid shell">
-            <div className="hero-copy">
-              <Reveal as="span" className="tag">
-                <i className="tag-dot" /> Sports Tech · Athlete Training Seminary
-              </Reveal>
-
-              <Reveal as="h1" className="hero-h1" delay={80}>
-                Train to the
-                <em className="hero-em"> edge</em>,<br />
-                never over it.
-              </Reveal>
-
-              <Reveal as="p" className="hero-lede" delay={160}>
-                SOLIDCORE ATS turns daily athlete self-reporting into precise load management —
-                balancing fatigue, sharpening recovery and protecting long-term durability.
-              </Reveal>
-
-              <Reveal className="hero-actions" delay={240}>
-                <a className="btn" href="#ams">
-                  Explore Solidcore ATS™
-                </a>
-                <a className="btn btn--ghost" href="#app">
-                  Get the App
-                </a>
-              </Reveal>
-
-              <Reveal className="hero-stats" delay={320}>
-                {[
-                  ['Data-Driven', 100, '%'],
-                  ['Manual Input Method', 100, '%'],
-                ].map(([l, v, s]) => (
-                  <div className="stat" key={l}>
-                    <b>
-                      <CountUp value={v} suffix={s} />
-                    </b>
-                    <span>{l}</span>
-                  </div>
-                ))}
-              </Reveal>
-            </div>
-          </div>
-
-          <div className="ticker" aria-hidden="true">
-            <div className="ticker-run">
-              {Array.from({ length: 2 }).map((_, i) => (
-                <span key={i}>
-                  ACWR TRACKING <i>◆</i> SESSION RPE <i>◆</i> WELLNESS AUDITS <i>◆</i> INJURY RISK
-                  MITIGATION <i>◆</i> RECOVERY SCORES <i>◆</i> LONG-TERM ATHLETIC DEVELOPMENT{' '}
-                  <i>◆</i>{' '}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* ═══════════ MISSION ═══════════ */}
         <section className="shell band">

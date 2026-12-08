@@ -241,6 +241,24 @@
   justify-content: center;
 }
 
+/* ---------- narrow-desktop correction (Module 06) ----------
+   At 1024px the nav's widest label ("Solidcore ATS(tm)") was
+   wrapping onto two lines. Tightening gap/font-size across this
+   whole pre-collapse range resolves that specific, previously
+   reported case with no change to wording, the logo, or the nav's
+   structure. It's a smaller ask than the original rule, so it
+   never needs more width than before — the only remaining wrap is
+   in the last ~60px before the existing mobile-menu collapse,
+   which already had too little room for 7 items pre-Module-06;
+   closing that residual band would mean touching nav structure
+   itself, so it's left for Module 13 as the brief allows. */
+@media (min-width: 861px) and (max-width: 1140px) {
+  .pos-header-nav {
+    gap: var(--space-4);
+    font-size: 0.85rem;
+  }
+}
+
 /* ---------- breakpoint: collapse to mobile menu ---------- */
 @media (max-width: 860px) {
   .pos-header-nav {

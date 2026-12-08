@@ -1,0 +1,362 @@
+/* ============================================================
+   SOLIDCORE Performance OS 01 — homepage hero (Module 06)
+   ============================================================
+   Cinematic, typography-led, copy-only hero. All text content is
+   the pre-existing headline/lede/CTA/stat copy, unchanged — this
+   file is presentation only. Every decorative layer below is
+   aria-hidden and pointer-events: none (set on .pos-hero-bg, which
+   wraps all of them), so none of it reaches assistive tech or
+   intercepts clicks.
+
+   Built on Module 03 tokens + Module 04 primitives (Container,
+   Button) + Module 05's Reveal-based entrance pattern, restyled
+   here with hero-specific timing for a more deliberate, staged feel
+   than the generic sitewide .reveal--rise.
+   ============================================================ */
+
+.pos-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-bg-primary);
+  padding-top: clamp(var(--space-16), 9vw, var(--space-24));
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+/* Near-full-viewport only from tablet up — a forced 100vh/100dvh on
+   short mobile viewports is exactly what §4/§13 rule out; mobile
+   height stays content-driven. */
+@media (min-width: 769px) {
+  .pos-hero {
+    min-height: 86dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* ---------- decorative background system (§6, §7, §8) ---------- */
+.pos-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pos-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 760px 600px at 84% 14%, rgba(79, 214, 232, 0.16), transparent 62%),
+    radial-gradient(ellipse 520px 460px at 10% 96%, rgba(79, 214, 232, 0.06), transparent 65%);
+  opacity: 0;
+  animation: pos-hero-fade-in var(--duration-cinematic) var(--ease-standard) both;
+}
+
+.pos-hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image: var(--material-grid-pattern);
+  background-size: var(--material-grid-size);
+  -webkit-mask-image: linear-gradient(112deg, transparent 2%, rgba(0, 0, 0, 0.85) 42%, rgba(0, 0, 0, 0.85) 100%);
+  mask-image: linear-gradient(112deg, transparent 2%, rgba(0, 0, 0, 0.85) 42%, rgba(0, 0, 0, 0.85) 100%);
+  opacity: 0;
+  animation: pos-hero-fade-in var(--duration-cinematic) var(--ease-standard) 80ms both;
+}
+
+/* Minimal grain — single inline SVG turbulence filter, no image
+   download, extremely low opacity so it reads as texture, not noise. */
+.pos-hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pos-hero-geo {
+  position: absolute;
+  top: 2%;
+  right: -6%;
+  width: min(44vw, 600px);
+  height: auto;
+  opacity: 0;
+  animation: pos-hero-geo-in var(--duration-cinematic) var(--ease-standard) 140ms both;
+}
+.pos-hero-geo-ring {
+  stroke: var(--color-text-decorative);
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.pos-hero-geo-ring--outer {
+  stroke: var(--color-accent);
+  opacity: 0.18;
+  transform-origin: 240px 240px;
+  animation: pos-spin-slow 110s linear infinite;
+}
+.pos-hero-geo-line {
+  stroke: var(--color-accent);
+  stroke-width: 1;
+  opacity: 0.4;
+  stroke-dasharray: 2 420;
+  stroke-dashoffset: 420;
+  animation: pos-hero-draw var(--duration-slow) var(--ease-standard) var(--pos-geo-delay, 0s) both;
+}
+.pos-hero-geo-tick {
+  stroke: var(--color-text-decorative);
+  stroke-width: 1;
+  opacity: 0.3;
+}
+.pos-hero-geo-crosshair line {
+  stroke: var(--color-accent);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+
+@keyframes pos-hero-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pos-hero-geo-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pos-hero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pos-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade the decorative system out before it reaches the ticker strip,
+   so the transition into the next section (§12) reads as a deliberate
+   architectural edge, not a hard cut. */
+.pos-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: clamp(100px, 14vw, 180px);
+  background: linear-gradient(to bottom, transparent, var(--color-bg-primary));
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- content (§4, §5) ---------- */
+.pos-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+.pos-hero-content {
+  max-width: 46rem;
+  text-align: left;
+}
+
+.pos-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-elevated);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.pos-hero-kicker-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: pulseRing 2.2s infinite;
+}
+
+.pos-hero-headline {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  font-size: clamp(2.75rem, 3.4vw + 1.9rem, 5.6rem);
+  color: var(--color-text-primary);
+  margin: var(--space-6) 0 var(--space-5);
+}
+.pos-hero-em {
+  font-style: italic;
+  background: linear-gradient(96deg, var(--color-accent), var(--color-text-primary) 55%, var(--color-text-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pos-hero-lede {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.pos-hero-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin: var(--space-8) 0 var(--space-8);
+}
+
+.pos-hero-stats {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  padding: var(--space-5) 0;
+  border-top: var(--border-width) solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.pos-hero-stat b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  line-height: 1;
+}
+.pos-hero-stat span {
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ---------- hero-specific reveal timing ----------
+   Same opacity+transform mechanism as the sitewide .reveal (Reveal.jsx
+   still drives is-in via IntersectionObserver, still shows already-
+   on-screen content immediately, still respects prefers-reduced-motion
+   via index.css's universal rule) — just a slower, more deliberate
+   cinematic duration than the generic .reveal--rise 0.75s. Two-class
+   selectors here outrank the single-class .reveal--rise, so this wins
+   regardless of stylesheet order. */
+.pos-hero-kicker.reveal,
+.pos-hero-headline.reveal,
+.pos-hero-lede.reveal,
+.pos-hero-actions.reveal,
+.pos-hero-stats.reveal {
+  transform: translateY(22px);
+  transition: opacity var(--duration-cinematic) var(--ease-standard),
+    transform var(--duration-cinematic) var(--ease-standard);
+}
+.pos-hero-kicker.reveal.is-in,
+.pos-hero-headline.reveal.is-in,
+.pos-hero-lede.reveal.is-in,
+.pos-hero-actions.reveal.is-in,
+.pos-hero-stats.reveal.is-in {
+  transform: none;
+}
+
+/* ---------- ticker (existing content, restyled) ---------- */
+.pos-hero-ticker {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border-top: var(--border-width) solid var(--color-border-hot);
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: var(--color-bg-elevated);
+  padding: var(--space-3) 0;
+  margin-top: clamp(var(--space-10), 5vw, var(--space-16));
+}
+.pos-hero-ticker-run {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+.pos-hero-ticker-run span {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  padding-right: var(--space-6);
+}
+.pos-hero-ticker-run i {
+  color: var(--color-accent);
+  font-style: normal;
+  margin: 0 var(--space-3);
+}
+@keyframes tickerScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- responsive (§13) ----------
+   Literal px values per tokens.css §4's documented convention. */
+@media (max-width: 1024px) {
+  .pos-hero-geo {
+    width: min(50vw, 440px);
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 768px) {
+  .pos-hero {
+    padding-top: var(--space-12);
+  }
+  .pos-hero-content {
+    max-width: none;
+  }
+  .pos-hero-headline {
+    font-size: clamp(2.2rem, 9vw, 3.1rem);
+    margin: var(--space-5) 0 var(--space-4);
+  }
+  .pos-hero-lede {
+    max-width: none;
+  }
+  .pos-hero-actions .pos-btn {
+    flex: 1 1 100%;
+  }
+  .pos-hero-stats {
+    gap: var(--space-5) var(--space-6);
+  }
+  .pos-hero-stat b {
+    font-size: 1.5rem;
+  }
+  /* Reduced decorative complexity on tablet/mobile, per §13 — tick
+     dial dropped first, geometry scaled down and faded further. */
+  .pos-hero-geo-ticks {
+    display: none;
+  }
+  .pos-hero-geo {
+    top: -4%;
+    right: -14%;
+    width: min(62vw, 360px);
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 430px) {
+  .pos-hero-geo {
+    width: min(70vw, 280px);
+    opacity: 0.4;
+  }
+  .pos-hero-grid {
+    opacity: 0.5;
+  }
+}
+
+/* Short-height mobile viewports (landscape phones, small-screen
+   devices) — collapse the top padding further rather than letting a
+   near-full-viewport rule (desktop-only already, but worth guarding)
+   push the CTA below the fold. */
+@media (max-height: 480px) and (max-width: 900px) {
+  .pos-hero {
+    padding-top: var(--space-8);
+  }
+  .pos-hero-ticker {
+    margin-top: var(--space-6);
+  }
+}
