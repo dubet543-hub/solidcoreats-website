@@ -1,0 +1,271 @@
+/* ============================================================
+   SOLIDCORE Performance OS 01 — component styles
+   ============================================================
+   Module 04. Same scope note as layout.css: `pos-` prefixed, not
+   reachable from any live route yet, consumes only tokens.
+
+   Surfaces, buttons, form controls, media frames.
+   ============================================================ */
+
+/* ---------- surfaces ---------- */
+.pos-surface {
+  border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--color-border);
+}
+.pos-surface--carbon {
+  background: var(--material-carbon);
+}
+.pos-surface--graphite {
+  background: var(--material-graphite);
+}
+.pos-surface--elevated {
+  background: var(--color-bg-elevated);
+}
+.pos-surface--glass {
+  background: var(--material-glass-bg);
+  backdrop-filter: var(--material-glass-blur);
+  border-color: var(--color-border-hot);
+}
+.pos-surface--grid {
+  background-color: var(--material-carbon);
+  background-image: var(--material-grid-pattern);
+  background-size: var(--material-grid-size);
+}
+.pos-surface--cinematic {
+  background-image: var(--material-cine-glow);
+  background-color: var(--material-carbon);
+}
+.pos-surface--padded {
+  padding: var(--card-padding);
+}
+
+/* ---------- buttons ----------
+   Native <button>/<a> semantics only — this module styles existing
+   element types, it does not introduce a custom interactive
+   widget. Nothing here changes a click handler, href or submission
+   behaviour; see components/ui/Button.jsx. */
+.pos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--button-font);
+  font-weight: var(--button-weight);
+  font-size: var(--button-text);
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--button-radius);
+  border: var(--border-width) solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  min-height: 44px; /* touch target floor */
+  transition: transform var(--duration-standard) var(--ease-standard),
+    box-shadow var(--duration-standard) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+.pos-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus-ring-offset), 0 0 0 4px var(--color-focus-ring);
+}
+
+.pos-btn--primary {
+  background: var(--color-accent);
+  color: var(--color-text-inverted);
+}
+.pos-btn--primary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-accent);
+}
+.pos-btn--primary:active {
+  background: var(--color-accent-active);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.pos-btn--secondary {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+.pos-btn--secondary:hover {
+  border-color: var(--color-border-hot);
+  transform: translateY(-2px);
+}
+
+.pos-btn--outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+.pos-btn--outline:hover {
+  border-color: var(--color-border-hot);
+  color: var(--color-accent);
+}
+
+.pos-btn--text {
+  background: transparent;
+  color: var(--color-accent);
+  padding: var(--space-2) var(--space-1);
+  min-height: 0;
+  border-radius: var(--radius-sm);
+}
+.pos-btn--text:hover {
+  color: var(--color-accent-hover);
+}
+
+.pos-btn--icon {
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+  min-width: 44px;
+}
+.pos-btn--icon:hover {
+  color: var(--color-accent);
+  border-color: var(--color-border-hot);
+}
+
+.pos-btn[disabled],
+.pos-btn--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.pos-btn--loading {
+  color: transparent !important;
+  position: relative;
+  pointer-events: none;
+}
+.pos-btn--loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  color: var(--color-text-inverted);
+  animation: pos-spin 0.7s linear infinite;
+}
+@keyframes pos-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- form controls ----------
+   Visual layer only for the existing lead form fields (name, email,
+   organisation, role select, message). No new control types. */
+.pos-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pos-field-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.pos-input,
+.pos-select,
+.pos-textarea {
+  width: 100%;
+  background: var(--input-bg);
+  border: var(--border-width) solid var(--input-border);
+  border-radius: var(--input-radius);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  min-height: 44px;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+.pos-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.pos-input:focus-visible,
+.pos-select:focus-visible,
+.pos-textarea:focus-visible {
+  outline: none;
+  border-color: var(--input-border-focus);
+  box-shadow: var(--input-focus-ring);
+}
+.pos-input--error,
+.pos-select--error,
+.pos-textarea--error {
+  border-color: var(--color-error);
+}
+.pos-input--success,
+.pos-select--success,
+.pos-textarea--success {
+  border-color: var(--color-success);
+}
+.pos-input[disabled],
+.pos-select[disabled],
+.pos-textarea[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: var(--color-disabled-text);
+  background: var(--color-disabled-bg);
+}
+.pos-field-message {
+  font-size: var(--text-caption);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.pos-field-message--error {
+  color: var(--color-error);
+}
+.pos-field-message--success {
+  color: var(--color-success);
+}
+.pos-field-message--loading {
+  color: var(--color-text-muted);
+}
+
+/* ---------- media frame ----------
+   Stable-dimension container for the site's real product
+   screenshots and photos — no new/fictional imagery, this only
+   frames what already exists (see components/media/MediaFrame.jsx). */
+.pos-media-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  border: var(--border-width) solid var(--color-border);
+}
+.pos-media-frame img,
+.pos-media-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pos-media-frame--square { aspect-ratio: 1 / 1; }
+.pos-media-frame--portrait { aspect-ratio: 9 / 19; }
+.pos-media-frame--landscape { aspect-ratio: 4 / 3; }
+.pos-media-frame--wide { aspect-ratio: 16 / 9; }
+.pos-media-frame--natural { aspect-ratio: auto; }
+.pos-media-frame--top img,
+.pos-media-frame--top video { object-position: top; }
+.pos-media-frame--center img,
+.pos-media-frame--center video { object-position: center; }
+
+.pos-media-frame-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 9, 11, 0.55), transparent 50%);
+  pointer-events: none;
+}

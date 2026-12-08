@@ -1,12 +1,14 @@
 /* ============================================================
    SOLIDCORE Performance OS 01 — design tokens
    ============================================================
-   Module 03 — Global Design Tokens & Typography.
+   Module 03 established this file; Module 04 fixes its one
+   foundation issue (muted-text contrast, below) and self-hosts
+   the type system's fonts.
 
    Status: additive only. Nothing in the current App.css/index.css
    reads these custom properties yet, so importing this file changes
    zero pixels on the live site. Component CSS starts consuming
-   these in Module 04+.
+   these in Module 05+.
 
    Five layers, in cascade order:
      1. Primitive  — raw values, never used directly by components
@@ -17,6 +19,73 @@
 
    Naming: `--category-role[-variant]`, all lower-kebab-case.
    ============================================================ */
+
+/* ================================================================
+   SELF-HOSTED TYPE FACES — Module 04
+   ================================================================
+   Evaluated against the Google Fonts CDN link index.html already
+   loads for the *current* production Inter usage (left untouched
+   below — see note). Decision: self-host.
+
+   Why: Inter and Space Grotesk are both served by Google Fonts as
+   variable fonts — one file covers every weight this system uses,
+   so "self-host every weight" is actually 2 files, not a dozen.
+   Combined with the two static IBM Plex Mono cuts, the complete
+   latin-subset set is 4 files, ~88.8KB total (measured):
+     inter-variable-latin.woff2            47.3KB
+     space-grotesk-variable-latin.woff2    21.8KB
+     ibm-plex-mono-500-latin.woff2          9.8KB
+     ibm-plex-mono-600-latin.woff2          9.9KB
+   That removes two external origins (fonts.googleapis.com,
+   fonts.gstatic.com) and the CSS-then-font double round-trip that
+   comes with them, for a token system that already ships its own
+   CSS file regardless. License: all three are SIL Open Font
+   License 1.1 — explicitly permits bundling/redistribution; the
+   license text for each ships alongside the files at
+   public/fonts/LICENSE-*.txt as OFL requires.
+
+   This does NOT touch index.html's existing Google Fonts Inter
+   link — current production component CSS (App.css/index.css)
+   still depends on that directly, and nothing has migrated to
+   these tokens yet. Both loading paths coexist for now, by design;
+   the external link is removed once components actually migrate
+   onto --font-body in a later module. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   /* ====================================================================
@@ -36,6 +105,16 @@
   --prim-surface-2: #262a31;
   --prim-line: #26292f;
   --prim-line-soft: #1a1d22;
+
+  /* Module 03 shipped --prim-text-3 (#5B6066) as the "muted text"
+     primitive. Measured in Module 04: 3.14:1 on Carbon, 2.60:1 on
+     Graphite, 2.27:1 on Elevated — fails AA (4.5:1) for normal-size
+     text everywhere, including the captions it was used for. Fixed
+     below by splitting it into two roles instead of recolouring it:
+     Fog is new and takes over every *readable* "muted" use; Text 3
+     keeps its original value but is now scoped to decorative/
+     disabled uses only, which WCAG doesn't hold to a contrast floor. */
+  --prim-fog: #8d9299;
   --prim-text-3: #5b6066;
 
   /* -- Cyan interactive ramp -- */
@@ -65,10 +144,16 @@
   --color-bg-elevated: var(--prim-surface-2);
   --color-bg-inverted: var(--prim-ice-white);
 
-  /* -- Text hierarchy -- */
+  /* -- Text hierarchy --
+     Muted now points at Fog (AA-safe: 6.36:1 / 5.28:1 / 4.60:1 on
+     Carbon / Graphite / Elevated — measured, all clear 4.5:1).
+     Decorative is new: the original Text 3 value, for non-text
+     uses only (icon tints, chart gridlines, hairline marks) — never
+     apply it to readable text, it will not pass AA. -- */
   --color-text-primary: var(--prim-ice-white);
   --color-text-secondary: var(--prim-titanium);
-  --color-text-muted: var(--prim-text-3);
+  --color-text-muted: var(--prim-fog);
+  --color-text-decorative: var(--prim-text-3);
   --color-text-inverted: var(--prim-carbon-black);
 
   /* -- Brand accent & interactive states -- */
@@ -94,7 +179,11 @@
   --color-warning: var(--prim-zone-caution);
   --color-error: var(--prim-zone-danger);
 
-  /* -- Disabled -- */
+  /* -- Disabled --
+     Text 3 belongs here deliberately: WCAG 1.4.3 explicitly exempts
+     disabled-control text from the contrast requirement, so the
+     original low-contrast value is correct for this role and was
+     left unchanged. -- */
   --color-disabled-bg: var(--prim-surface-2);
   --color-disabled-text: var(--prim-text-3);
   --color-disabled-border: var(--prim-line-soft);
@@ -105,9 +194,12 @@
   --zone-caution: var(--prim-zone-caution);
   --zone-danger: var(--prim-zone-danger);
 
-  /* -- Typography families -- */
-  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* -- Typography families --
+     Self-hosted variable-font names first (see @font-face above),
+     then the family name alone as a harmless no-op fallback if a
+     browser ever fails the woff2 load, then system stacks. -- */
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* -- Type scale (fluid, clamp-based: min, viewport-relative, max) -- */

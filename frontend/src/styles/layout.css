@@ -1,0 +1,227 @@
+/* ============================================================
+   SOLIDCORE Performance OS 01 — layout primitives
+   ============================================================
+   Module 04. All classes prefixed `pos-` (Performance OS) so this
+   can never collide with App.css's existing class names (`.btn`,
+   `.sect`, `.feat`, etc.) once both are loaded on the same page in
+   a future module.
+
+   Not imported anywhere a visitor can reach yet — only the
+   dev-only component showroom renders these, so none of this
+   ships in the production bundle until a later module actually
+   adopts a primitive inside App.jsx or Legal.jsx. Verified in the
+   Module 04 report.
+
+   Consumes only Module 03/04 tokens — no raw values here.
+   ============================================================ */
+
+/* ---------- containers ---------- */
+.pos-container {
+  width: min(var(--container), 100% - 2 * var(--space-gutter));
+  margin-inline: auto;
+}
+.pos-container--wide {
+  width: min(var(--container-wide), 100% - 2 * var(--space-gutter));
+  margin-inline: auto;
+}
+.pos-container--narrow {
+  width: min(var(--measure-wide), 100% - 2 * var(--space-gutter));
+  margin-inline: auto;
+}
+.pos-container--full {
+  width: 100%;
+  padding-inline: var(--space-gutter);
+}
+
+/* ---------- page shell ---------- */
+.pos-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+.pos-shell-main {
+  flex: 1;
+}
+
+/* Visually hidden until focused — standard skip-link pattern.
+   Not wired into any live route this module; available for
+   PageShell's consumer to use when a later module adopts it. */
+.pos-skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -48px;
+  z-index: var(--z-modal);
+  background: var(--color-accent);
+  color: var(--color-text-inverted);
+  font-family: var(--font-body);
+  font-weight: var(--weight-bold);
+  font-size: var(--text-body-sm);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  transition: top var(--duration-fast) var(--ease-standard);
+}
+.pos-skip-link:focus-visible {
+  top: var(--space-4);
+}
+
+/* ---------- section ---------- */
+.pos-section {
+  padding-block: var(--space-section-y);
+}
+.pos-section--tight {
+  padding-block: var(--space-12);
+}
+.pos-section--hero {
+  padding-block: var(--space-hero-y);
+}
+.pos-section--bordered {
+  border-top: var(--border-width) solid var(--color-border-soft);
+}
+.pos-section--full-bleed {
+  padding-inline: 0;
+}
+
+.pos-section-header {
+  max-width: var(--measure-wide);
+  margin-bottom: var(--space-8);
+}
+.pos-section-header .pos-kicker {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+.pos-section-header .pos-lede {
+  margin-top: var(--space-4);
+}
+
+/* ---------- stack & inline ---------- */
+.pos-stack {
+  display: flex;
+  flex-direction: column;
+}
+.pos-stack--1 { gap: var(--space-1); }
+.pos-stack--2 { gap: var(--space-2); }
+.pos-stack--3 { gap: var(--space-3); }
+.pos-stack--4 { gap: var(--space-4); }
+.pos-stack--6 { gap: var(--space-6); }
+.pos-stack--8 { gap: var(--space-8); }
+
+.pos-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pos-inline--2 { gap: var(--space-2); }
+.pos-inline--3 { gap: var(--space-3); }
+.pos-inline--4 { gap: var(--space-4); }
+.pos-inline--6 { gap: var(--space-6); }
+.pos-inline--between { justify-content: space-between; }
+.pos-inline--center { justify-content: center; text-align: center; }
+
+/* ---------- grid: standard, two/three-up, responsive ---------- */
+.pos-grid {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.pos-grid--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.pos-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- bento: asymmetric editorial grid ----------
+   Scaffold only — prepared per Module 02 Concept E for the actual
+   Platform Capabilities implementation in Module 07. Span utilities
+   let a consumer declare "this item is the lead" without hand
+   -writing grid-column/row math per usage. */
+.pos-bento {
+  display: grid;
+  gap: var(--grid-gap);
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(140px, auto);
+}
+.pos-bento-item--lead {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.pos-bento-item--wide {
+  grid-column: span 2;
+}
+.pos-bento-item--tall {
+  grid-row: span 2;
+}
+.pos-bento-item--1 {
+  grid-column: span 1;
+}
+
+/* ---------- split layout ---------- */
+.pos-split {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+}
+.pos-split--lead-wide {
+  grid-template-columns: 1.4fr 1fr;
+}
+.pos-split--lead-narrow {
+  grid-template-columns: 1fr 1.4fr;
+}
+.pos-split--reverse {
+  direction: rtl;
+}
+.pos-split--reverse > * {
+  direction: ltr;
+}
+
+/* ---------- divider ---------- */
+.pos-divider {
+  border: none;
+  border-top: var(--border-width) solid var(--color-divider);
+  margin: 0;
+}
+.pos-divider--accent {
+  border-top-color: var(--color-border-hot);
+}
+
+/* ---------- responsive ----------
+   Literal px values repeated here to match the breakpoint
+   documentation in tokens.css §4 — custom properties cannot be
+   used inside @media conditions. Keep both lists in sync by hand. */
+@media (max-width: 1024px) {
+  .pos-grid--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pos-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pos-bento-item--lead {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+@media (max-width: 768px) {
+  .pos-grid--2,
+  .pos-grid--3,
+  .pos-split,
+  .pos-split--lead-wide,
+  .pos-split--lead-narrow {
+    grid-template-columns: 1fr;
+  }
+  .pos-split--reverse {
+    direction: ltr;
+  }
+  .pos-bento {
+    grid-template-columns: 1fr;
+  }
+  .pos-bento-item--lead,
+  .pos-bento-item--wide,
+  .pos-bento-item--tall,
+  .pos-bento-item--1 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}

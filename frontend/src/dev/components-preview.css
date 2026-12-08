@@ -1,0 +1,56 @@
+/* Dev-only component showroom chrome. Same exclusion guarantee as
+   tokens-preview.css — only reachable via the lazy /_dev/components
+   route, verified absent from the production bundle. */
+.cp-banner {
+  background: var(--color-warning);
+  color: var(--color-text-inverted);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+  padding: var(--space-2);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+.cp-head {
+  padding: var(--space-16) 0 var(--space-10);
+  border-bottom: 1px solid var(--color-border);
+}
+.cp-toc {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: var(--nav-bg-scrolled);
+  backdrop-filter: var(--nav-blur);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  padding: var(--space-4) var(--space-gutter);
+}
+.cp-toc a {
+  font-size: var(--text-caption);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cp-toc a:hover {
+  color: var(--color-accent);
+}
+.cp-demo-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+.cp-swatch-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.cp-vw-note {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
