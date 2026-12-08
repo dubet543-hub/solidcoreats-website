@@ -1,0 +1,132 @@
+/* ============================================================
+   Design system preview — dev-only.
+   Imported solely by dev/TokensPreview.jsx, which is itself only
+   reachable via a route registered when import.meta.env.DEV is
+   true (see main.jsx). Verified excluded from the production
+   build in the Module 03 report — this file ships in no bundle
+   `npm run build` produces.
+   ============================================================ */
+
+.tp {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  line-height: var(--leading-normal);
+}
+.tp * { box-sizing: border-box; }
+.tp-shell { max-width: var(--container-wide); margin: 0 auto; padding: 0 var(--space-gutter); }
+
+.tp-banner {
+  background: var(--color-warning);
+  color: var(--color-text-inverted);
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+  padding: var(--space-2);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.tp-head { padding: var(--space-16) 0 var(--space-10); border-bottom: var(--border-width) solid var(--color-border); }
+.tp-kicker { font-family: var(--font-mono); font-size: var(--text-caption); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-4); }
+.tp-head h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-display-lg); margin: 0 0 var(--space-3); letter-spacing: var(--tracking-tight); }
+.tp-head p { color: var(--color-text-secondary); max-width: var(--measure); margin: 0; }
+
+.tp-toc { display: flex; gap: var(--space-5); flex-wrap: wrap; padding: var(--space-4) 0; border-bottom: var(--border-width) solid var(--color-border); position: sticky; top: 0; background: var(--nav-bg-scrolled); backdrop-filter: var(--nav-blur); z-index: var(--z-header); }
+.tp-toc a { font-size: var(--text-caption); color: var(--color-text-secondary); text-decoration: none; }
+.tp-toc a:hover { color: var(--color-accent); }
+
+.tp-section { padding: var(--space-section-y) 0; border-bottom: var(--border-width) solid var(--color-border-soft); scroll-margin-top: 50px; }
+.tp-section h2 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h2); margin: 0 0 var(--space-2); }
+.tp-section-lede { color: var(--color-text-secondary); max-width: var(--measure); margin: 0 0 var(--space-6); font-size: var(--text-body); }
+
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-4); }
+.tp-swatch { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); overflow: hidden; background: var(--color-bg-secondary); }
+.tp-swatch-fill { height: 64px; }
+.tp-swatch-info { padding: var(--space-3); }
+.tp-swatch-name { font-size: var(--text-body-sm); font-weight: var(--weight-semibold); }
+.tp-swatch-token { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); display: block; margin-top: 2px; }
+.tp-swatch-hex { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); }
+
+.tp-specimen { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); background: var(--color-bg-secondary); margin-bottom: var(--space-4); }
+.tp-specimen-label { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--color-text-muted); margin-bottom: var(--space-3); display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.tp-specimen-label code { color: var(--color-accent); }
+.tp-hero-type { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-hero); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); margin: 0; }
+.tp-hero-type em { font-style: normal; color: var(--color-accent); }
+.tp-h1-type { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h1); margin: 0; line-height: var(--leading-tight); }
+.tp-h2-type { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-h2); margin: 0; }
+.tp-h3-type { font-family: var(--font-display); font-weight: var(--weight-semibold); font-size: var(--text-h3); margin: 0; }
+.tp-body-lg-type { font-size: var(--text-body-lg); color: var(--color-text-secondary); max-width: var(--measure); margin: 0; }
+.tp-body-type { font-size: var(--text-body); color: var(--color-text-secondary); max-width: var(--measure); margin: 0; }
+.tp-caption-type { font-size: var(--text-caption); color: var(--color-text-muted); margin: 0; }
+.tp-nav-type { display: flex; gap: var(--space-5); font-size: var(--text-nav); font-weight: var(--weight-medium); flex-wrap: wrap; }
+.tp-mono-type { font-family: var(--font-mono); font-size: var(--text-technical); color: var(--color-text-primary); }
+.tp-numeric-type { font-family: var(--font-mono); font-weight: var(--weight-semibold); font-size: var(--text-numeric); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+
+.tp-resize-note { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--color-text-muted); margin-top: var(--space-2); }
+
+.tp-space-row { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.tp-space-block { background: var(--color-accent); border-radius: 2px; }
+.tp-space-label { font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-text-muted); margin-top: var(--space-2); text-align: center; }
+
+.tp-container-demo { border: var(--border-width) dashed var(--color-border-hot); background: var(--color-accent-wash); margin: 0 auto var(--space-3); padding: var(--space-3); font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-accent); text-align: center; border-radius: var(--radius-sm); }
+
+.tp-material-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-4); }
+.tp-material { height: 130px; border-radius: var(--radius-md); border: var(--border-width) solid var(--color-border); position: relative; display: flex; align-items: flex-end; padding: var(--space-3); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: var(--tracking-wide); }
+.tp-mat-carbon { background: var(--material-carbon); }
+.tp-mat-graphite { background: var(--material-graphite); }
+.tp-mat-grid { background: var(--material-carbon); background-image: var(--material-grid-pattern); background-size: var(--material-grid-size); }
+.tp-mat-glass { background: var(--material-glass-bg); backdrop-filter: var(--material-glass-blur); border-color: var(--color-border-hot); }
+.tp-mat-cine { background: var(--material-cine-glow), var(--material-carbon); }
+
+.tp-border-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-4); }
+.tp-radius-demo { height: 90px; background: var(--color-bg-elevated); border: var(--border-width) solid var(--color-border); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); }
+.tp-r-sm { border-radius: var(--radius-sm); }
+.tp-r-md { border-radius: var(--radius-md); }
+.tp-r-lg { border-radius: var(--radius-lg); }
+.tp-r-pill { border-radius: var(--radius-pill); }
+
+.tp-shadow-demo { height: 90px; background: var(--color-bg-elevated); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-text-muted); }
+.tp-shadow-elevated { box-shadow: var(--shadow-elevated); }
+.tp-shadow-glow { box-shadow: var(--shadow-glow-accent); }
+
+.tp-focus-row { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.tp-focus-demo {
+  font-family: var(--font-body); font-weight: var(--weight-bold); font-size: var(--button-text);
+  padding: var(--button-padding-y) var(--button-padding-x); border-radius: var(--button-radius);
+  border: var(--border-width) solid var(--color-border); background: transparent; color: var(--color-text-primary);
+  cursor: pointer;
+}
+.tp-focus-demo:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-focus-ring-offset), 0 0 0 5px var(--color-focus-ring); }
+
+.tp-motion-table { width: 100%; border-collapse: collapse; font-size: var(--text-body-sm); margin-bottom: var(--space-6); }
+.tp-motion-table th, .tp-motion-table td { text-align: left; padding: var(--space-3); border-bottom: var(--border-width) solid var(--color-border-soft); }
+.tp-motion-table th { font-family: var(--font-mono); font-size: 0.66rem; text-transform: uppercase; color: var(--color-text-muted); }
+.tp-motion-table code { font-family: var(--font-mono); color: var(--color-accent); font-size: 0.85em; }
+
+.tp-motion-demo-row { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.tp-motion-tile {
+  border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-secondary);
+  padding: var(--space-5); width: 190px; text-align: center; cursor: pointer;
+  transition: transform var(--duration-standard) var(--ease-standard), border-color var(--duration-standard);
+}
+.tp-motion-tile:hover { transform: translateY(-4px) scale(1.02); border-color: var(--color-border-hot); box-shadow: var(--shadow-glow-accent); }
+.tp-motion-tile span { display: block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--color-text-muted); margin-top: var(--space-2); }
+
+@keyframes tp-stagger { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.tp-stagger-demo { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.tp-stagger-demo span {
+  font-family: var(--font-mono); font-size: var(--text-caption); border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); color: var(--color-text-secondary);
+  animation: tp-stagger var(--duration-slow) var(--ease-standard) both;
+}
+.tp-reduced-note { font-family: var(--font-mono); font-size: var(--text-caption); color: var(--color-success); margin-top: var(--space-3); display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tp-stagger-demo span { animation: none; opacity: 1; }
+  .tp-motion-tile { transition: none; }
+  .tp-reduced-note { display: block; }
+}
+
+.tp-foot { padding: var(--space-10) 0 var(--space-16); font-size: var(--text-caption); color: var(--color-text-muted); }

@@ -1,0 +1,310 @@
+/* ============================================================
+   SOLIDCORE Performance OS 01 — design tokens
+   ============================================================
+   Module 03 — Global Design Tokens & Typography.
+
+   Status: additive only. Nothing in the current App.css/index.css
+   reads these custom properties yet, so importing this file changes
+   zero pixels on the live site. Component CSS starts consuming
+   these in Module 04+.
+
+   Five layers, in cascade order:
+     1. Primitive  — raw values, never used directly by components
+     2. Semantic   — role-based, what components should reference
+     3. Component  — per-component defaults built from semantic tokens
+     4. Responsive — breakpoints + fluid type/space helpers
+     5. Motion     — durations, easing, stagger
+
+   Naming: `--category-role[-variant]`, all lower-kebab-case.
+   ============================================================ */
+
+:root {
+  /* ====================================================================
+     1. PRIMITIVE TOKENS
+     Raw values sampled 1:1 from the approved Module 02 brand world.
+     Nothing outside this file should reference a --prim-* token.
+     ==================================================================== */
+
+  /* -- Core palette (approved) -- */
+  --prim-carbon-black: #08090b;
+  --prim-graphite: #1c1f24;
+  --prim-titanium: #92979e;
+  --prim-ice-white: #f4f5f6;
+  --prim-cyan: #4fd6e8;
+
+  /* -- Derived surfaces & neutrals -- */
+  --prim-surface-2: #262a31;
+  --prim-line: #26292f;
+  --prim-line-soft: #1a1d22;
+  --prim-text-3: #5b6066;
+
+  /* -- Cyan interactive ramp -- */
+  --prim-cyan-hover: #7ae4f2;
+  --prim-cyan-press: #2fb6cb;
+
+  /* -- ACWR zone colours — these are the product's existing
+     performance-indicator colours (confirmed against the live app
+     screenshots in Module 01/02). Four zones only; none invented. -- */
+  --prim-zone-under: #5b9ee8;
+  --prim-zone-sweet: #5fc98e;
+  --prim-zone-caution: #e8b64f;
+  --prim-zone-danger: #e8705b;
+
+  /* -- Raw spacing unit -- */
+  --prim-space-unit: 4px;
+
+  /* ====================================================================
+     2. SEMANTIC TOKENS
+     What components reference. Named by role, not by appearance, so
+     the primitive underneath can change without a rename.
+     ==================================================================== */
+
+  /* -- Backgrounds / surfaces -- */
+  --color-bg-primary: var(--prim-carbon-black);
+  --color-bg-secondary: var(--prim-graphite);
+  --color-bg-elevated: var(--prim-surface-2);
+  --color-bg-inverted: var(--prim-ice-white);
+
+  /* -- Text hierarchy -- */
+  --color-text-primary: var(--prim-ice-white);
+  --color-text-secondary: var(--prim-titanium);
+  --color-text-muted: var(--prim-text-3);
+  --color-text-inverted: var(--prim-carbon-black);
+
+  /* -- Brand accent & interactive states -- */
+  --color-accent: var(--prim-cyan);
+  --color-accent-hover: var(--prim-cyan-hover);
+  --color-accent-active: var(--prim-cyan-press);
+  --color-accent-wash: rgba(79, 214, 232, 0.1);
+  --color-accent-wash-strong: rgba(79, 214, 232, 0.18);
+
+  /* -- Borders & dividers -- */
+  --color-border: var(--prim-line);
+  --color-border-soft: var(--prim-line-soft);
+  --color-border-hot: rgba(79, 214, 232, 0.4);
+  --color-divider: var(--prim-line-soft);
+
+  /* -- Focus -- */
+  --color-focus-ring: var(--prim-cyan);
+  --color-focus-ring-offset: var(--prim-carbon-black);
+
+  /* -- Semantic status (UI feedback — distinct role from ACWR zones
+     below, though they currently share hues by design) -- */
+  --color-success: var(--prim-zone-sweet);
+  --color-warning: var(--prim-zone-caution);
+  --color-error: var(--prim-zone-danger);
+
+  /* -- Disabled -- */
+  --color-disabled-bg: var(--prim-surface-2);
+  --color-disabled-text: var(--prim-text-3);
+  --color-disabled-border: var(--prim-line-soft);
+
+  /* -- ACWR zone colours (product-specific, preserved verbatim) -- */
+  --zone-under: var(--prim-zone-under);
+  --zone-sweet: var(--prim-zone-sweet);
+  --zone-caution: var(--prim-zone-caution);
+  --zone-danger: var(--prim-zone-danger);
+
+  /* -- Typography families -- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* -- Type scale (fluid, clamp-based: min, viewport-relative, max) -- */
+  --text-hero: clamp(2.6rem, 2vw + 2.1rem, 4.6rem);
+  --text-display-lg: clamp(2rem, 1.6vw + 1.7rem, 3.4rem);
+  --text-h1: clamp(2.2rem, 1.8vw + 1.8rem, 3.6rem);
+  --text-h2: clamp(1.5rem, 1vw + 1.3rem, 2.2rem);
+  --text-h3: clamp(1.15rem, 0.4vw + 1.05rem, 1.4rem);
+  --text-h4: 1.05rem;
+  --text-h5: 0.95rem;
+  --text-h6: 0.85rem;
+  --text-body-lg: clamp(1rem, 0.3vw + 0.94rem, 1.15rem);
+  --text-body: 1rem;
+  --text-body-sm: 0.9rem;
+  --text-nav: 0.92rem;
+  --text-button: 0.92rem;
+  --text-caption: 0.82rem;
+  --text-technical: 0.9rem;
+  --text-numeric: 1.5rem;
+
+  /* -- Weights (only the cuts actually loaded — see §5 below) -- */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* -- Line heights -- */
+  --leading-tight: 1.04;
+  --leading-snug: 1.2;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.7;
+
+  /* -- Letter spacing -- */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.09em;
+
+  /* -- Maximum readable line length -- */
+  --measure-narrow: 40ch;
+  --measure: 65ch;
+  --measure-wide: 72ch;
+
+  /* -- Border, radius, elevation -- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-accent: 2px;
+  --shadow-elevated: 0 20px 40px -24px rgb(0 0 0 / 0.5);
+  --shadow-glow-accent: 0 14px 32px -14px rgba(79, 214, 232, 0.45);
+  --z-header: 50;
+  --z-overlay: 100;
+  --z-modal: 200;
+
+  /* -- Materials (CSS-only; reusable, not re-declared per component) -- */
+  --material-carbon: var(--color-bg-primary);
+  --material-graphite: linear-gradient(155deg, #23262c, #16181c);
+  --material-grid-line: rgba(79, 214, 232, 0.08);
+  --material-grid-pattern: linear-gradient(var(--material-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--material-grid-line) 1px, transparent 1px);
+  --material-grid-size: 36px 36px;
+  --material-glass-bg: linear-gradient(
+    155deg,
+    rgba(79, 214, 232, 0.1),
+    rgba(28, 31, 36, 0.5)
+  );
+  --material-glass-blur: blur(10px);
+  --material-cine-glow: radial-gradient(ellipse at 70% 20%, rgba(79, 214, 232, 0.16), transparent 60%);
+
+  /* ====================================================================
+     3. COMPONENT TOKENS
+     Per-component defaults, built only from semantic tokens above.
+     Components may still override at the class level in Module 04 —
+     these are starting defaults, not a lock-in.
+     ==================================================================== */
+
+  --button-radius: var(--radius-pill);
+  --button-padding-y: 13px;
+  --button-padding-x: 26px;
+  --button-font: var(--font-body);
+  --button-weight: var(--weight-bold);
+  --button-text: var(--text-button);
+
+  --card-radius: var(--radius-md);
+  --card-bg: var(--color-bg-secondary);
+  --card-border: var(--color-border);
+  --card-padding: var(--space-6, 24px);
+
+  --input-bg: var(--color-bg-primary);
+  --input-border: var(--color-border);
+  --input-border-focus: var(--color-accent);
+  --input-radius: var(--radius-sm);
+  --input-focus-ring: 0 0 0 3px var(--color-accent-wash);
+
+  --nav-height: 76px;
+  --nav-bg-scrolled: rgba(8, 9, 11, 0.88);
+  --nav-blur: blur(14px);
+
+  /* ====================================================================
+     4. RESPONSIVE TOKENS
+     Breakpoints are documented here for consistency, but CSS custom
+     properties cannot be used inside @media conditions — every
+     @media rule in this codebase must repeat the literal px value
+     below rather than var()-ing it. Keep this list and the media
+     queries in sync by hand.
+
+     320   — smallest supported mobile
+     375   — mobile
+     390   — mobile (iPhone-class)
+     430   — large mobile
+     768   — tablet
+     1024  — tablet / small laptop
+     1280  — laptop
+     1440  — desktop
+     1920  — large desktop (design ceiling; layout stays centred
+             inside --container-wide beyond this, never stretches)
+     ==================================================================== */
+
+  --bp-mobile-sm: 320px;
+  --bp-mobile: 375px;
+  --bp-mobile-lg: 430px;
+  --bp-tablet: 768px;
+  --bp-tablet-lg: 1024px;
+  --bp-laptop: 1280px;
+  --bp-desktop: 1440px;
+  --bp-desktop-lg: 1920px;
+
+  /* -- Spacing scale: 4px base unit -- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* -- Semantic / fluid spacing -- */
+  --space-card-padding: var(--space-6);
+  --space-section-y: clamp(var(--space-12), 5vw, var(--space-24));
+  --space-hero-y: clamp(var(--space-16), 7vw, var(--space-32));
+  --space-gutter: clamp(var(--space-4), 3vw, var(--space-8));
+  --space-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --space-safe-top: env(safe-area-inset-top, 0px);
+
+  /* -- Containers -- */
+  --container: 1180px;
+  --container-wide: 1320px;
+  --container-full: 100%;
+  --grid-cols: 12;
+  --grid-gap: var(--space-6);
+
+  /* ====================================================================
+     5. MOTION TOKENS
+     Durations name the *feeling*, not the number, so a later tempo
+     change is one edit here rather than a find-and-replace.
+     ==================================================================== */
+
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-standard: 300ms;
+  --duration-slow: 600ms;
+  --duration-cinematic: 800ms;
+  --motion-stagger-step: 60ms;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-linear: linear;
+
+  /* Back-compat alias: the existing index.css already defines one
+     easing curve under this exact name and every current component
+     rule references it. Re-declaring the identical value here (not
+     overriding it — index.css loads after this file and wins
+     regardless) keeps the token system self-contained if this file
+     is ever used standalone. */
+  --ease: var(--ease-standard);
+}
+
+/* Reduced motion — extends the existing sitewide rule in index.css;
+   this is not a second, competing mechanism. Any component built on
+   the motion tokens above must keep working if that global rule
+   collapses all durations/transitions to ~0, which it already does. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0.01ms;
+    --duration-fast: 0.01ms;
+    --duration-standard: 0.01ms;
+    --duration-slow: 0.01ms;
+    --duration-cinematic: 0.01ms;
+    --motion-stagger-step: 0ms;
+  }
+}
