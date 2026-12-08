@@ -1,0 +1,223 @@
+/* ============================================================
+   SOLIDCORE Performance OS 01 — legal document pages
+   ============================================================
+   Module 08. Terms & Privacy share this stylesheet via the one
+   `Legal.jsx` shell. Consumes only Module 03/04 tokens, `pos-`
+   prefixed throughout.
+
+   Brief for this module: "legal document readability over
+   cinematic effects." No reveal choreography, no hover lifts, no
+   grid-pattern tints, no glass/cinematic surfaces — the only
+   restrained accent is the cyan section numeral and the existing
+   amber-flagged-clause treatment, carried over from the legacy
+   `.legal-sec--flag` design and re-expressed with the new warning
+   token. Everything else is quiet: one column, generous vertical
+   rhythm, a measured line length, AA-safe body contrast.
+   ============================================================ */
+
+.pos-legal {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+/* ---------- top bar ---------- */
+.pos-legal-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-gutter);
+  background: var(--nav-bg-scrolled);
+  backdrop-filter: var(--nav-blur);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.pos-legal-back {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  transition: border-color var(--duration-standard) var(--ease-standard),
+    background var(--duration-standard) var(--ease-standard),
+    color var(--duration-standard) var(--ease-standard);
+}
+.pos-legal-back:hover {
+  border-color: var(--color-border-hot);
+  background: var(--color-accent-wash);
+  color: var(--color-accent);
+}
+.pos-legal-back:focus-visible,
+.pos-legal-bar-logo:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus-ring-offset), 0 0 0 4px var(--color-focus-ring);
+  border-radius: var(--radius-sm);
+}
+.pos-legal-bar-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.pos-legal-bar-logo {
+  margin-left: auto;
+  display: flex;
+  opacity: 0.92;
+  transition: opacity var(--duration-standard) var(--ease-standard);
+}
+.pos-legal-bar-logo:hover {
+  opacity: 1;
+}
+
+/* ---------- document body ---------- */
+.pos-legal-body {
+  padding-block: clamp(var(--space-10), 6vw, var(--space-20)) var(--space-24);
+}
+.pos-legal-eff {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+}
+.pos-legal-body h1 {
+  margin-bottom: var(--space-6);
+}
+.pos-legal-intro {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: var(--measure);
+  padding: var(--space-5) 0 var(--space-6) var(--space-5);
+  margin-bottom: var(--space-4);
+  border-left: var(--border-width-accent) solid var(--color-accent);
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+
+/* ---------- section list ---------- */
+.pos-legal-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-6) 0 0;
+}
+.pos-legal-sec {
+  padding-block: clamp(var(--space-8), 3vw, var(--space-10));
+  border-bottom: var(--border-width) solid var(--color-divider);
+}
+.pos-legal-sec:last-child {
+  border-bottom: none;
+}
+.pos-legal-sec h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+.pos-legal-num {
+  font-family: var(--font-mono);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-accent);
+  flex: none;
+}
+.pos-legal-sec p {
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: var(--measure);
+  margin-bottom: var(--space-4);
+}
+.pos-legal-sec p:last-child {
+  margin-bottom: 0;
+}
+
+/* Clauses that materially affect the reader's rights — same role
+   as the legacy `.legal-sec--flag`, re-expressed with the warning
+   token (the product's existing ACWR "caution" hue) rather than a
+   bespoke amber. Wash/border opacity match the legacy values. */
+.pos-legal-sec--flag {
+  padding: var(--space-6);
+  margin-block: var(--space-6);
+  border: var(--border-width) solid rgba(232, 182, 79, 0.36);
+  border-radius: var(--radius-md);
+  background: rgba(232, 182, 79, 0.06);
+}
+.pos-legal-sec--flag h2 {
+  color: var(--color-warning);
+}
+.pos-legal-sec--flag .pos-legal-num {
+  color: var(--color-warning);
+}
+
+/* ---------- footer ---------- */
+.pos-legal-foot {
+  margin-top: var(--space-10);
+  padding-top: var(--space-6);
+  border-top: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-body-sm);
+}
+.pos-legal-foot a {
+  color: var(--color-accent);
+  transition: color var(--duration-standard) var(--ease-standard);
+}
+.pos-legal-foot a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+.pos-legal-foot a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-focus-ring-offset), 0 0 0 4px var(--color-focus-ring);
+  border-radius: var(--radius-sm);
+}
+.pos-legal-links {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin: var(--space-4) 0;
+}
+.pos-legal-copy {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  .pos-legal-body {
+    padding-block: var(--space-8) var(--space-16);
+  }
+  .pos-legal-sec h2 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .pos-legal-bar {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+  .pos-legal-bar-title {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pos-legal-intro {
+    padding-left: var(--space-4);
+  }
+  .pos-legal-sec--flag {
+    padding: var(--space-4);
+  }
+}
