@@ -3,18 +3,18 @@ import { Link } from 'react-router-dom';
 import Logo from './components/Logo';
 import Header from './components/layout/Header.jsx';
 import Hero from './components/home/Hero.jsx';
+import Mission from './components/home/Mission.jsx';
+import PlatformApp from './components/home/PlatformApp.jsx';
+import Capabilities from './components/home/Capabilities.jsx';
+import ValueProps from './components/home/ValueProps.jsx';
+import PlansSection from './components/home/PlansSection.jsx';
+import AppDownload from './components/home/AppDownload.jsx';
+import Promoter from './components/home/Promoter.jsx';
+import ContactIntro from './components/home/ContactIntro.jsx';
+import Container from './components/layout/Container.jsx';
 import Reveal from './components/Reveal';
 import ContactForm from './components/ContactForm';
-import Plans from './components/Plans';
-import {
-  ACWRGauge,
-  LoadSplit,
-  WellnessRadar,
-  DualInterface,
-  ExportArt,
-  AppleBadge,
-  PlayBadge,
-} from './components/art';
+import { ACWRGauge, LoadSplit, WellnessRadar, ExportArt, AppleBadge, PlayBadge } from './components/art';
 import { getFeatures } from './api';
 import { FEATURES } from './content/features';
 import {
@@ -128,253 +128,34 @@ export default function App() {
         <Hero />
 
         {/* ═══════════ MISSION ═══════════ */}
-        <section className="shell band">
-          <Reveal className="mission">
-            <p>
-              We combine <mark>evidence based physical preparation</mark>, workload management and
-              injury risk mitigation to help athletes achieve peak athletic output and long-term
-              durability — through athlete education.
-            </p>
-          </Reveal>
-
-          <div className="pillars">
-            {cat('pillar').map((f, i) => (
-              <Reveal className="pillar" key={f.key} delay={i * 110}>
-                <span className="pillar-idx">{String(i + 1).padStart(2, '0')}</span>
-                <h2>{f.title}</h2>
-                <p>{f.description}</p>
-                <i className="pillar-rule" />
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        <Mission pillars={cat('pillar')} />
 
         {/* ═══════════ THE APP ═══════════ */}
-        <section className="shell sect" id="ams">
-          <Reveal className="sect-head">
-            <span className="kicker">01 — Flagship App</span>
-            <Logo className="sect-logo" size={150} lockup />
-            <p className="sect-lede">
-              SOLIDCORE ATS™: an integrated performance analytics platform, enabling athletes to
-              monitor themselves using real-time data everyday.
-            </p>
-          </Reveal>
-
-          <div className="split">
-            <Reveal className="split-art" variant="left">
-              <DualInterface />
-            </Reveal>
-            <div className="split-copy">
-              {cat('ecosystem').map((f, i) => (
-                <Reveal className="line-item" key={f.key} delay={i * 100} variant="right">
-                  <h3>{f.title}</h3>
-                  <p>{f.description}</p>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <PlatformApp ecosystem={cat('ecosystem')} />
 
         {/* ═══════════ INTELLIGENCE ═══════════ */}
-        <section className="shell sect" id="intelligence">
-          <Reveal className="sect-head">
-            <span className="kicker">02 — Platform Capabilities</span>
-            <h2>Performance intelligence, not guesswork</h2>
-          </Reveal>
-
-          <div className="feats">
-            {featured.map((f, i) => {
-              const Art = ART[f.key];
-              return (
-                <Reveal className="feat" key={f.key} delay={i * 90}>
-                  <div className="feat-art">
-                    <Art />
-                  </div>
-                  <h3>{f.title}</h3>
-                  <p>{f.description}</p>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <div className="minis">
-            {rest.map((f, i) => (
-              <Reveal className="mini" key={f.key} delay={i * 80}>
-                <i className="mini-mark" />
-                <div>
-                  <h4>{f.title}</h4>
-                  <p>{f.description}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        <Capabilities featured={featured} rest={rest} art={ART} />
 
         {/* ═══════════ VALUE ═══════════ */}
-        <section className="shell sect" id="hub">
-          <Reveal className="sect-head">
-            <span className="kicker">03 — Value Proposition</span>
-            <h2>What it changes on the ground</h2>
-          </Reveal>
-          <div className="values">
-            {cat('value').map((f, i) => (
-              <Reveal className="value" key={f.key} delay={i * 120} variant="scale">
-                <h3>{f.title}</h3>
-                <p>{f.description}</p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+        <ValueProps values={cat('value')} />
 
         {/* ═══════════ PLANS ═══════════ */}
-        <section className="shell sect" id="plans">
-          <Reveal className="sect-head">
-            <span className="kicker">04 — App Subscription</span>
-            <h2>Choose your subscription</h2>
-            <p className="sect-lede">
-              Each plan is an annual subscription to the Solidcore ATS™ app, inclusive of GST. The
-              Bio-Lab plan adds full biomechanical assessment on top of everything in the
-              Optimisation plan.
-            </p>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <Plans />
-          </Reveal>
-        </section>
+        <PlansSection />
 
         {/* ═══════════ APP / STORES ═══════════ */}
-        <section className="shell sect" id="app">
-          <Reveal className="appcta">
-            <div className="appcta-copy">
-              <span className="kicker">05 — Athlete App</span>
-              <h2>
-                Solidcore ATS™ is <em>live on iOS and Android</em>
-              </h2>
-              <p>
-                Athletes log sessions and wellness in seconds, and staff see it instantly. Get it
-                now on the App Store and Google Play.
-              </p>
-
-              <div className="stores">
-                <a
-                  className="store"
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Download Solidcore ATS on the App Store"
-                >
-                  <AppleBadge />
-                </a>
-                <a
-                  className="store"
-                  href={PLAY_STORE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Get Solidcore ATS on Google Play"
-                >
-                  <PlayBadge />
-                </a>
-              </div>
-            </div>
-            <Reveal className="appcta-art" variant="scale" delay={140}>
-              <Logo size={150} lockup />
-            </Reveal>
-          </Reveal>
-        </section>
+        <AppDownload />
 
         {/* ═══════════ PROMOTER ═══════════ */}
-        <section className="shell sect" id="promoter">
-          <Reveal className="sect-head">
-            <span className="kicker">06 — About the Promoter</span>
-            <h2>Built by a practitioner</h2>
-          </Reveal>
-
-          <Reveal className="promo">
-            <aside className="promo-side">
-              <img className="promo-av" src="/vinay-manwatkar.jpg" alt="Dr. Vinay Manwatkar" />
-              <h3>Dr. Vinay Manwatkar (PT)</h3>
-              <p className="promo-role">Founder &amp; Product Architect</p>
-              <ul className="promo-facts">
-                <li>
-                  <b>10+</b> years in athlete workload &amp; wellness monitoring
-                </li>
-                <li>
-                  <b>2 yrs</b> field research with fast bowlers
-                </li>
-              </ul>
-            </aside>
-            <div className="promo-body">
-              <p>
-                Dr. Vinay Manwatkar brings over a decade of expertise in athlete workload and
-                wellness monitoring. As a Physiotherapist, he previously served at the Vidarbha
-                Cricket Association in Nagpur, designing rehabilitation and high-performance
-                training protocols for junior as well as elite athletes.
-              </p>
-              <p>
-                Driven by a firm belief in empowering athletes through education — focusing on
-                self-awareness, long-term athletic development and the physical demands of elite
-                sport — he founded SOLIDCORE ATS™. Two years of targeted field research with fast
-                bowlers led him to conceptualize and design the core framework for the SOLIDCORE
-                application.
-              </p>
-              <p>
-                At SOLIDCORE ATS™ he spearheads vision, product innovation and operations, advancing
-                the company's mission to help athletes achieve peak performance and sustainable
-                wellness through intelligent monitoring and education.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal className="team" delay={120}>
-            {TEAM.map((m, i) => (
-              <article className="member" key={m.name}>
-                <span className="member-av">{m.initials}</span>
-                <div className="member-body">
-                  <h4>{m.name}</h4>
-                  <p className="member-role">{m.role}</p>
-                  <p className="member-bio">{m.bio}</p>
-                  {m.experience && (
-                    <p className="member-exp">
-                      <b>{m.experience.value}</b>
-                      <span>{m.experience.label}</span>
-                    </p>
-                  )}
-                  <ul className="member-tags">
-                    {m.tags.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </Reveal>
-        </section>
+        <Promoter team={TEAM} />
 
         {/* ═══════════ CONTACT ═══════════ */}
-        <section className="shell sect" id="contact">
-          <Reveal className="sect-head">
-            <span className="kicker">07 — Explore the Ecosystem</span>
-            <h2>Power your training with SOLIDCORE</h2>
-            <p className="sect-lede">
-              Tell us about your squad and we'll get you set up — or reach us directly.
-            </p>
-          </Reveal>
-
-          <Reveal className="reach" delay={60}>
-            <a className="reach-item" href={`mailto:${SUPPORT_EMAIL}`}>
-              <span className="reach-label">Email</span>
-              <span className="reach-value">{SUPPORT_EMAIL}</span>
-            </a>
-            <a className="reach-item" href={`tel:${CONTACT_PHONE}`}>
-              <span className="reach-label">Phone · Dr. Vinay Manwatkar</span>
-              <span className="reach-value">{CONTACT_PHONE_DISPLAY}</span>
-            </a>
-          </Reveal>
-
-          <Reveal delay={90}>
-            <ContactForm />
-          </Reveal>
+        <section className="pos-sect pos-sect--graphite" id="contact">
+          <Container width="wide">
+            <ContactIntro />
+            <Reveal delay={90}>
+              <ContactForm />
+            </Reveal>
+          </Container>
         </section>
       </main>
 
