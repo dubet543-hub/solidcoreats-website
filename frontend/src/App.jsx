@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './components/Logo';
+import Header from './components/layout/Header.jsx';
 import Reveal, { CountUp } from './components/Reveal';
 import ContactForm from './components/ContactForm';
 import Plans from './components/Plans';
@@ -23,6 +24,7 @@ import {
   PLAY_STORE_URL,
   APP_STORE_URL,
 } from './constants';
+import './styles/layout.css';
 import './App.css';
 
 const NAV = [
@@ -83,7 +85,6 @@ export default function App() {
   // when one is actually reachable. A static deploy has no backend, so this
   // must never depend on the fetch succeeding.
   const [features, setFeatures] = useState(FEATURES);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     getFeatures()
@@ -104,42 +105,11 @@ export default function App() {
     <>
       <ScrollSpine />
 
-      <header className={`hdr ${menuOpen ? 'is-open' : ''}`}>
-        <a href="#top" className="hdr-brand" onClick={() => setMenuOpen(false)}>
-          <span className="logo">
-            <span className="logo-word">
-              SOLIDCORE<span className="logo-word-accent">ATS</span>
-              <sup className="logo-word-tm">™</sup>
-            </span>
-          </span>
-        </a>
+      <a href="#top" className="pos-skip-link">
+        Skip to content
+      </a>
 
-        <nav className="hdr-nav" id="site-nav">
-          {NAV.map(([id, l]) => (
-            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>
-              {l}
-            </a>
-          ))}
-        </nav>
-
-        <a className="btn btn--sm hdr-cta" href="#contact">
-          Request Access
-        </a>
-
-        {/* below the nav breakpoint the links collapse behind this toggle */}
-        <button
-          type="button"
-          className="hdr-burger"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="site-nav"
-          onClick={() => setMenuOpen((o) => !o)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </header>
+      <Header nav={NAV} brandHref="#top" ctaHref="#contact" ctaLabel="Request Access" />
 
       <div className="welcome-block">
         <p className="welcome-copy shell">

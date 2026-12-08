@@ -88,50 +88,9 @@
   }
 }
 
-/* ---------- header ---------- */
-.hdr {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  padding: 13px clamp(16px, 3vw, 34px);
-  background: rgba(4, 7, 10, 0.78);
-  backdrop-filter: blur(16px) saturate(140%);
-  border-bottom: 1px solid var(--edge);
-}
-.hdr-brand .logo-word {
-  font-size: 1.62rem;
-}
-.hdr-nav {
-  display: flex;
-  gap: 28px;
-  font-size: 0.87rem;
-  color: var(--slate);
-}
-.hdr-nav a {
-  position: relative;
-  padding: 4px 0;
-  transition: color 0.2s;
-}
-.hdr-nav a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 1px;
-  width: 0;
-  background: var(--cyan);
-  transition: width 0.28s var(--ease);
-}
-.hdr-nav a:hover {
-  color: var(--chrome);
-}
-.hdr-nav a:hover::after {
-  width: 100%;
-}
+/* Header moved to components/layout/Header.jsx + styles/header.css in
+   Module 05 — the old .hdr* rules that used to live here (and their
+   responsive overrides further down) are gone, not just unused. */
 
 /* ---------- buttons ---------- */
 .btn {
@@ -364,6 +323,11 @@
 /* ---------- sections ---------- */
 .sect {
   padding: clamp(42px, 4.6vw, 66px) 0;
+  /* Module 05: the header is sticky, so an anchor jump needs this
+     much headroom or the section heading lands underneath it.
+     Matches the scrolled-state header's measured height (~72px) plus
+     a small gap. */
+  scroll-margin-top: 88px;
 }
 .band {
   padding: clamp(36px, 4vw, 56px) 0;
@@ -1174,38 +1138,6 @@
    responsive — desktop / laptop / tablet / mobile
    ============================================================ */
 
-/* burger is desktop-hidden; revealed at the nav breakpoint below */
-.hdr-burger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 38px;
-  padding: 0 9px;
-  border: 1px solid var(--edge);
-  border-radius: 11px;
-  background: rgba(13, 20, 28, 0.7);
-  cursor: pointer;
-}
-.hdr-burger span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  border-radius: 2px;
-  background: var(--chrome);
-  transition: transform 0.28s var(--ease), opacity 0.2s;
-}
-.hdr.is-open .hdr-burger span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.hdr.is-open .hdr-burger span:nth-child(2) {
-  opacity: 0;
-}
-.hdr.is-open .hdr-burger span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
 /* ---------- laptop ---------- */
 @media (max-width: 1180px) {
   .shell {
@@ -1259,43 +1191,6 @@
   }
   .ftr-brand {
     grid-column: 1 / -1;
-  }
-}
-
-/* ---------- nav collapse ---------- */
-@media (max-width: 860px) {
-  .hdr {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .hdr-burger {
-    display: flex;
-    order: 3;
-  }
-  .hdr-cta {
-    order: 2;
-    margin-left: auto;
-  }
-  .hdr-nav {
-    order: 4;
-    flex-basis: 100%;
-    flex-direction: column;
-    gap: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.34s var(--ease);
-  }
-  .hdr.is-open .hdr-nav {
-    max-height: 60vh;
-    overflow-y: auto;
-  }
-  .hdr-nav a {
-    padding: 13px 2px;
-    border-top: 1px solid var(--edge);
-    font-size: 0.95rem;
-  }
-  .hdr-nav a::after {
-    display: none;
   }
 }
 

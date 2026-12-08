@@ -5,11 +5,13 @@ import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
 
 describe('keyboard accessibility', () => {
-  it('tabs from the brand link through the full header nav to Request Access, in source order', async () => {
+  it('tabs through the skip link, brand link, full header nav and Request Access, in source order', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter><App /></MemoryRouter>);
 
     const expectedLabels = [
+      // Module 05: new first stop, wired to App.jsx's #top main landmark.
+      'Skip to content',
       // jsdom's accessible-name computation inserts spaces between the
       // brand link's nested spans ("SOLIDCORE" / "ATS" / "™") that a
       // real browser collapses — already confirmed live in Chrome

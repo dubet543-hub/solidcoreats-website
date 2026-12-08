@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/Logo';
+import '../styles/layout.css';
 import { LEGAL_EFFECTIVE, LEGAL_OPERATOR } from '../legal/content';
 import { SUPPORT_EMAIL } from '../constants';
 
@@ -13,6 +14,9 @@ export default function Legal({ title, intro, sections, docTitle }) {
 
   return (
     <div className="legal">
+      <a href="#legal-main" className="pos-skip-link">
+        Skip to content
+      </a>
       <header className="legal-bar">
         <Link to="/" className="legal-back" aria-label="Back to home">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -31,7 +35,7 @@ export default function Legal({ title, intro, sections, docTitle }) {
         </Link>
       </header>
 
-      <main className="legal-body">
+      <main id="legal-main" className="legal-body">
         <p className="legal-eff">Effective {LEGAL_EFFECTIVE}</p>
         <h1>{title}</h1>
         {intro && <p className="legal-intro">{intro}</p>}
